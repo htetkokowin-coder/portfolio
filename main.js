@@ -61,13 +61,14 @@ buttons.forEach(function (button) {
 
 /* ===== Hero Image Parallax ===== */
 const heroImage = document.querySelector(".hero-right img");
-document.addEventListener("mousemove", function (event) {
-    const moveX = (event.clientX - window.innerWidth / 2) / 40;
-    const moveY = (event.clientY - window.innerHeight / 2) / 40;
-    if (heroImage) {
-        heroImage.style.transform = `translate(${moveX}px, ${moveY}px)`;
-    }
-});
+if (heroImage && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("mousemove", function (event) {
+        const moveX = (event.clientX - window.innerWidth / 2) / 80;
+        const moveY = (event.clientY - window.innerHeight / 2) / 80;
+        heroImage.style.setProperty("--parallax-x", `${moveX}px`);
+        heroImage.style.setProperty("--parallax-y", `${moveY}px`);
+    });
+}
 
 /* ===== Home Key to Top ===== */
 window.addEventListener("keydown", function (event) {
@@ -97,14 +98,18 @@ const navLinksMenu = document.querySelector(".nav-links");
 
 if (menuToggle && navLinksMenu) {
     menuToggle.addEventListener("click", function () {
-        this.classList.toggle("active");
-        navLinksMenu.classList.toggle("open");
+        const isOpen = this.classList.toggle("active");
+        navLinksMenu.classList.toggle("open", isOpen);
+        this.setAttribute("aria-expanded", String(isOpen));
+        this.setAttribute("aria-label", isOpen ? "メニューを閉じる" : "メニューを開く");
     });
 
     navLinksMenu.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             menuToggle.classList.remove("active");
             navLinksMenu.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "メニューを開く");
         });
     });
 }
