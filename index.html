@@ -26,13 +26,13 @@
     <header class="header">
         <div class="logo">HTET<span>KO</span> KO WIN</div>
 
-        <button class="menu-toggle" aria-label="Toggle menu">
+        <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-controls="primary-navigation" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
         </button>
 
-        <nav>
+        <nav id="primary-navigation" aria-label="メインナビゲーション">
             <ul class="nav-links">
                 <li><a href="#home" class="active">ホーム</a></li>
                 <li><a href="#about">プロフィール</a></li>
@@ -111,12 +111,12 @@
                 </div>
                 <div class="about-statistics">
                     <div class="stat-card">
-                        <h2>10+</h2>
-                        <p>プロジェクト</p>
+                        <h2>3</h2>
+                        <p>公開プロジェクト</p>
                     </div>
                     <div class="stat-card">
-                        <h2>9+</h2>
-                        <p>スキル</p>
+                        <h2>5+</h2>
+                        <p>学習・制作分野</p>
                     </div>
                     <div class="stat-card">
                         <h2>N2</h2>
@@ -226,17 +226,40 @@
             <div class="section-title">
                 <p>作品</p>
                 <h2>Works</h2>
-                <span>Web・ゲーム制作</span>
+                <span>Webアプリケーション・インタラクティブ制作</span>
             </div>
             <div class="works-grid">
-                <div class="work-card">
+                <article class="work-card">
+                    <div class="work-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="work-content">
+                        <h3>Face + QR Attendance App</h3>
+                        <p>顔認識とQRコードの両方を確認して出席を記録するWebアプリです。HTML・CSS・JavaScriptを使用しています。</p>
+                        <div class="work-links">
+                            <a href="https://github.com/htetkokowin-coder/attendance-app" class="primary-btn" target="_blank" rel="noopener noreferrer">GitHubで見る</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="work-card">
+                    <div class="work-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="work-content">
+                        <h3>Job Hunting Tracker</h3>
+                        <p>応募企業、選考状況、次回予定日、メモを管理できるWebアプリです。データはブラウザ内に保存します。</p>
+                        <div class="work-links">
+                            <a href="https://htetkokowin-coder.github.io/job-hunting-tracker/" class="primary-btn" target="_blank" rel="noopener noreferrer">デモを見る</a>
+                            <a href="https://github.com/htetkokowin-coder/job-hunting-tracker" class="secondary-btn" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="work-card">
                     <div class="work-icon"><i class="fa-solid fa-gamepad"></i></div>
                     <div class="work-content">
-                        <h3>動くドットをクリック！</h3>
-                        <p>HTML、CSS、JavaScriptで作ったシンプルなクリックゲームです。</p>
-                        <a href="https://htetkokowin-coder.github.io/htetkokowin-cyber/game.html" class="primary-btn" target="_blank">ゲームをプレイ</a>
+                        <h3>クリックゲーム</h3>
+                        <p>HTML・CSS・JavaScriptを使って制作した、ブラウザで遊べるミニゲームです。</p>
+                        <div class="work-links">
+                            <a href="https://github.com/htetkokowin-coder/htetkokowin-cyber" class="primary-btn" target="_blank" rel="noopener noreferrer">GitHubで見る</a>
+                        </div>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
