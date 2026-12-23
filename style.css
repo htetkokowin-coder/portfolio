@@ -977,3 +977,37 @@ body::after {
 .school-map-link a:hover {
     color: #ffffff;
 }
+
+
+/* Portfolio refinement: project actions and motion safety */
+.work-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.work-links .primary-btn,
+.work-links .secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    margin: 0;
+}
+
+.work-card {
+    height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
