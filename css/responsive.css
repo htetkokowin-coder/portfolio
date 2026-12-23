@@ -27,7 +27,7 @@
         border-top: 1px solid var(--border-color);
     }
 
-    nav.open {
+    nav .nav-links.open {
         display: block;
     }
 
@@ -113,6 +113,7 @@
     }
 
     .about-container {
+        display: grid;
         grid-template-columns: 1fr;
         gap: 35px;
     }
@@ -140,11 +141,13 @@
     }
 
     .about-info {
+        display: grid;
         grid-template-columns: 1fr;
         gap: 12px;
     }
 
     .about-statistics {
+        display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 10px;
     }
